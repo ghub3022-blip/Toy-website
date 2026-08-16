@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manage your Toy Haven wishlist. Mark items as Interested, Owned, or Not Interested. Track your collection and save favorites." />
+  <title>Toy Haven | Wishlist</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f8b500" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Toy Haven</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="support.html">Support</a>
+        <a href="#" class="auth-link" data-auth-open="login">Login</a>
+        <a href="#" class="auth-link" data-auth-open="signup">Sign Up</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <span class="eyebrow">Wishlist & collection</span>
+          <h1>Keep track of items you want and own.</h1>
+        </div>
+      </section>
+
+      <section class="wishlist-panel">
+        <h2>Your Wishlist</h2>
+        <div class="wishlist-list" id="wishlistList"></div>
+      </section>
+    </main>
+
+    <footer class="footer small-footer">
+      <div class="footer-columns">
+        <div>
+          <h3>Toy Haven</h3>
+          <p>Your wishlist state is saved locally so you can revisit anytime.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="authModal" class="auth-modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="auth-modal-overlay" data-auth-close></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" data-auth-close aria-label="Close authentication modal">×</button>
+      <div class="auth-modal-header">
+        <button type="button" class="auth-switch active" data-auth-switch="login">Login</button>
+        <button type="button" class="auth-switch" data-auth-switch="signup">Sign Up</button>
+      </div>
+      <div class="auth-modal-body">
+        <form id="loginForm" data-auth-form="login" class="auth-form">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+        <form id="signupForm" data-auth-form="signup" class="auth-form hidden">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required />
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="auth-status">Use the form to sign in or create a local account.</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>

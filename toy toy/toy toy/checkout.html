@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Complete your Toy Haven order securely. Enter delivery details and choose your preferred payment method. Fast, reliable checkout experience." />
+  <title>Toy Haven | Checkout</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f8b500" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Toy Haven</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="support.html">Support</a>
+        <a href="#" class="auth-link" data-auth-open="login">Login</a>
+        <a href="#" class="auth-link" data-auth-open="signup">Sign Up</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <span class="eyebrow">Secure checkout</span>
+          <h1>Complete your order with confidence.</h1>
+        </div>
+      </section>
+
+      <section class="checkout-grid">
+        <form id="checkoutForm" class="checkout-form">
+          <h2>Delivery & payment</h2>
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Your full name" required />
+          <label for="emailAddress">Email</label>
+          <input type="email" id="emailAddress" placeholder="you@example.com" required />
+          <label for="deliveryAddress">Delivery Address</label>
+          <textarea id="deliveryAddress" placeholder="Street, city, postal code" rows="4" required></textarea>
+          <fieldset>
+            <legend>Payment method</legend>
+            <label><input type="radio" name="paymentMethod" value="Card" checked /> Card</label>
+            <label><input type="radio" name="paymentMethod" value="Cash" /> Cash on Delivery</label>
+          </fieldset>
+          <button class="btn btn-primary" type="submit">Confirm order</button>
+        </form>
+
+        <aside class="order-summary">
+          <h2>Order summary</h2>
+          <div id="summaryList"></div>
+          <div class="summary-line"><span>Delivery</span><span>$5.00</span></div>
+          <div class="summary-total"><span>Final total</span><span id="finalTotal">$0.00</span></div>
+        </aside>
+      </section>
+
+      <div class="order-feedback" id="orderFeedback" hidden>
+        <div class="success-card">
+          <h2>Order confirmed!</h2>
+          <p>Your purchase has been successfully placed. Thank you for shopping at Toy Haven.</p>
+          <a class="btn btn-outline" href="index.html">Return Home</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer small-footer">
+      <div class="footer-columns">
+        <div>
+          <h3>Toy Haven</h3>
+          <p>Checkout experience with validation and order history persistence.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="authModal" class="auth-modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="auth-modal-overlay" data-auth-close></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" data-auth-close aria-label="Close authentication modal">×</button>
+      <div class="auth-modal-header">
+        <button type="button" class="auth-switch active" data-auth-switch="login">Login</button>
+        <button type="button" class="auth-switch" data-auth-switch="signup">Sign Up</button>
+      </div>
+      <div class="auth-modal-body">
+        <form id="loginForm" data-auth-form="login" class="auth-form">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+        <form id="signupForm" data-auth-form="signup" class="auth-form hidden">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required />
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="auth-status">Use the form to sign in or create a local account.</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

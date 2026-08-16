@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Toy Haven - Shop premium collectible figurines, board games, and diecast cars. Discover limited edition toys for collectors and families with fast delivery and secure checkout." />
+  <title>Toy Haven | Home</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f8b500" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Ranchers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Toy Haven</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html" class="cart-link">Cart <span class="nav-count" data-cart-count>0</span></a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="support.html">Support</a>
+        <a href="#" class="auth-link" data-auth-open="login">Login</a>
+        <a href="#" class="auth-link" data-auth-open="signup">Sign Up</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow">Discover your next favorite collectible</span>
+          <h1>Playful finds for collectors, families, and hobby fans.</h1>
+          <p>Explore limited edition figurines, immersive board games, premium diecast cars, and curated toys in one modern shopping experience.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="products.html">Shop Now</a>
+            <a class="btn btn-outline" href="#featured">Explore Featured</a>
+          </div>
+        </div>
+        <div class="hero-carousel" id="heroCarousel">
+          <div class="slide active" data-title="Collector Figurines" data-copy="Premium display-quality collectibles for every shelf.">
+            <img src="assets/ddd.png" alt="Collector figurines" />
+          </div>
+          <div class="slide" data-title="Board Games" data-copy="Strategic fun for friends and family game nights.">
+            <img src="assets/dragaon.png" alt="Board games" />
+          </div>
+          <div class="slide" data-title="Diecast Cars" data-copy="Detailed models with showroom style craftsmanship.">
+            <img src="assets/sooo.png" alt="Diecast cars" />
+          </div>
+          <div class="hero-slide-meta">
+            <h2 id="heroSlideTitle">Collector Figurines</h2>
+            <p id="heroSlideCopy">Premium display-quality collectibles for every shelf.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="featured" id="featured">
+        <div class="section-heading">
+          <span>Featured highlights</span>
+          <h2>Curated picks to inspire your next collection.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="tag">New Arrival</span>
+            <h3>Fantasy Figurine Set</h3>
+            <p>Hand-painted details and collector-grade packaging.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Top Seller</span>
+            <h3>Adventure Board Game</h3>
+            <p>Fast-paced campaign mechanics for all ages.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Limited Edition</span>
+            <h3>Diecast Supercar Bundle</h3>
+            <p>Metal finishes, realistic details, and premium display box.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="promo-row">
+        <div>
+          <h2>Shop with confidence.</h2>
+          <p>Easy navigation, polished product pages, and a responsive shopping experience built for every screen.</p>
+        </div>
+        <a class="btn btn-primary" href="products.html">Browse Products</a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-columns">
+        <div>
+          <h3>Toy Haven</h3>
+          <p>Interactive toy discovery for collectors, parents, and gift seekers.</p>
+        </div>
+        <div>
+          <h4>Quick links</h4>
+          <a href="index.html">Home</a>
+          <a href="products.html">Products</a>
+          <a href="cart.html">Cart</a>
+        </div>
+        <div>
+          <h4>Newsletter</h4>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="newsletterStatus" class="newsletter-note">We store your email locally for quick updates.</p>
+        </div>
+        <div>
+          <h4>Scan to open</h4>
+          <img id="siteQrCode" alt="Scan to open Toy Haven website" src="" width="180" loading="lazy" />
+          <p class="newsletter-note">Use your phone camera or QR scanner to open this site.</p>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 Toy Haven. Built for a modern e-commerce student project.</p>
+    </footer>
+  </div>
+
+  <div id="authModal" class="auth-modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="auth-modal-overlay" data-auth-close></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" data-auth-close aria-label="Close authentication modal">×</button>
+      <div class="auth-modal-header">
+        <button type="button" class="auth-switch active" data-auth-switch="login">Login</button>
+        <button type="button" class="auth-switch" data-auth-switch="signup">Sign Up</button>
+      </div>
+      <div class="auth-modal-body">
+        <form id="loginForm" data-auth-form="login" class="auth-form">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+        <form id="signupForm" data-auth-form="signup" class="auth-form hidden">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required />
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="auth-status">Use the form to sign in or create a local account.</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

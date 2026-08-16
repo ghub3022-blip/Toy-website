@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse Toy Haven's collection of collectible figurines, toys, board games, and diecast cars. Filter by category and search by name to find your next favorite piece." />
+  <title>Toy Haven | Products</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f8b500" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Toy Haven</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html" class="cart-link">Cart <span class="nav-count" data-cart-count>0</span></a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="support.html">Support</a>
+        <a href="#" class="auth-link" data-auth-open="login">Login</a>
+        <a href="#" class="auth-link" data-auth-open="signup">Sign Up</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <span class="eyebrow">Product collection</span>
+          <h1>Explore collectible toys, board games, and diecast cars.</h1>
+        </div>
+        <a class="btn btn-primary" href="cart.html">View Cart</a>
+      </section>
+
+      <div id="productToast" class="toast toast-hidden"></div>
+
+      <section class="filters-panel">
+        <h2>Filter & Search</h2>
+        <div class="search-field">
+          <label for="productSearch">Search products</label>
+          <input type="search" id="productSearch" placeholder="Search by name..." />
+        </div>
+        <div class="filter-buttons" id="categoryFilters">
+          <button class="filter-btn active" data-category="all">All</button>
+          <button class="filter-btn" data-category="Figurines">Figurines</button>
+          <button class="filter-btn" data-category="Toys">Toys</button>
+          <button class="filter-btn" data-category="Board Games">Board Games</button>
+          <button class="filter-btn" data-category="Diecast Cars">Diecast Cars</button>
+        </div>
+      </section>
+
+      <section class="product-grid" id="productGrid"><h2>Product Listings</h2></section>
+    </main>
+
+    <footer class="footer small-footer">
+      <div class="footer-columns">
+        <div>
+          <h3>Toy Haven</h3>
+          <p>Shop products and save favorites across your collection.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <a href="index.html">Home</a>
+          <a href="cart.html">Cart</a>
+          <a href="wishlist.html">Wishlist</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="productModal" class="product-modal hidden" aria-hidden="true">
+    <div class="product-modal-overlay" data-modal-close></div>
+    <div class="product-modal-content">
+      <button class="product-modal-close" data-modal-close aria-label="Close product details">×</button>
+      <div class="product-modal-body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <div id="authModal" class="auth-modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="auth-modal-overlay" data-auth-close></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" data-auth-close aria-label="Close authentication modal">×</button>
+      <div class="auth-modal-header">
+        <button type="button" class="auth-switch active" data-auth-switch="login">Login</button>
+        <button type="button" class="auth-switch" data-auth-switch="signup">Sign Up</button>
+      </div>
+      <div class="auth-modal-body">
+        <form id="loginForm" data-auth-form="login" class="auth-form">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+        <form id="signupForm" data-auth-form="signup" class="auth-form hidden">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required />
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="auth-status">Use the form to sign in or create a local account.</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

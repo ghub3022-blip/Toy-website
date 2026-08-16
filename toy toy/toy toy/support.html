@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Toy Haven support and view frequently asked questions. Submit feedback and find payment options including cash on delivery." />
+  <title>Toy Haven | Support</title>
+  <link rel="icon" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f8b500" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Toy Haven</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="wishlist.html">Wishlist</a>
+        <a href="support.html">Support</a>
+        <a href="#" class="auth-link" data-auth-open="login">Login</a>
+        <a href="#" class="auth-link" data-auth-open="signup">Sign Up</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <span class="eyebrow">Feedback & support</span>
+          <h1>Ask a question or share your experience.</h1>
+        </div>
+      </section>
+
+      <section class="support-grid">
+        <form id="supportForm" class="support-form">
+          <h2>Send feedback</h2>
+          <label for="supportName">Name</label>
+          <input type="text" id="supportName" placeholder="Your name" required />
+          <label for="supportEmail">Email</label>
+          <input type="email" id="supportEmail" placeholder="you@example.com" required />
+          <label for="supportMessage">Message</label>
+          <textarea id="supportMessage" rows="5" placeholder="What can we help you with?" required></textarea>
+          <button class="btn btn-primary" type="submit">Submit feedback</button>
+          <p id="supportStatus" class="form-note form-status">We save messages locally in the browser for demonstration.</p>
+          <div id="supportDisplay" class="support-display" aria-live="polite"></div>
+        </form>
+
+        <aside class="support-faq">
+          <h2>Frequently asked questions</h2>
+          <div class="accordion">
+            <button class="accordion-button">How do I add items to the cart?</button>
+            <div class="accordion-panel"><p>Visit the products page and click Add to Cart on any item.</p></div>
+            <button class="accordion-button">Can I mark items as owned?</button>
+            <div class="accordion-panel"><p>Yes — use the Wishlist page to tag items as Interested, Owned, or Not Interested.</p></div>
+            <button class="accordion-button">Where is my order history?</button>
+            <div class="accordion-panel"><p>Your confirmed orders are saved locally in the browser and shown after checkout.</p></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="map-section">
+        <div class="payment-card">
+          <h3>Cash Payment Method</h3>
+          <p>Choose Cash on Delivery during checkout for a safe and convenient payment option. Our support team will confirm your delivery details.</p>
+          <ul>
+            <li>Pay when your order arrives.</li>
+            <li>No online card details needed.</li>
+            <li>Available for local deliveries only.</li>
+          </ul>
+        </div>
+        <div class="map-embed">
+          <h3>Find us on Google Maps</h3>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63293.343549862885!2d79.81934134506092!3d6.927079287348362!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2583bcd92e0b1%3A0x77b9e7b71bdf7197!2sColombo%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1691306191000!5m2!1sen!2sus"
+            width="800"
+            height="320"
+            style="border:0; width:100%;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer small-footer">
+      <div class="footer-columns">
+        <div>
+          <h3>Toy Haven</h3>
+          <p>We build a responsive e-commerce prototype with local persistence.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="authModal" class="auth-modal hidden" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="auth-modal-overlay" data-auth-close></div>
+    <div class="auth-modal-content">
+      <button class="auth-modal-close" data-auth-close aria-label="Close authentication modal">×</button>
+      <div class="auth-modal-header">
+        <button type="button" class="auth-switch active" data-auth-switch="login">Login</button>
+        <button type="button" class="auth-switch" data-auth-switch="signup">Sign Up</button>
+      </div>
+      <div class="auth-modal-body">
+        <form id="loginForm" data-auth-form="login" class="auth-form">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Log In</button>
+        </form>
+        <form id="signupForm" data-auth-form="signup" class="auth-form hidden">
+          <label for="signupEmail">Email</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required />
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" placeholder="••••••••" required />
+          <button class="btn btn-primary" type="submit">Create Account</button>
+        </form>
+        <p id="authStatus" class="auth-status">Use the form to sign in or create a local account.</p>
+      </div>
+    </div>
+  </div>
+  <script src="js/common.js"></script>
+  <script src="js/support.js"></script>
+</body>
+</html>

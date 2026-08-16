@@ -1,0 +1,16 @@
+{
+  "name": "Toy Haven",
+  "short_name": "Toy Haven",
+  "description": "A responsive toy store prototype for collectibles, board games, and diecast cars.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#f8b500",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "120x120",
+      "type": "image/svg+xml"
+    }
+  ]
+}
